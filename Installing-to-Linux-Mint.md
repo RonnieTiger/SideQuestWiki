@@ -8,19 +8,25 @@ Then create a rule
 
 `sudo nano /etc/udev/rules.d/50-oculus.rules`
 
-`SUBSYSTEM="usb", ATTR{idVendor}=="2833", ATTR{idProduct}=="0186", MODE="0660" group="plugdev", symlink+="ocuquest%n"`
+`SUBSYSTEM=="usb", ATTR{idVendor}=="2833", ATTR{idProduct}=="0186", MODE="0660" GROUP="plugdev", symlink+="ocuquest%n"`
 
-Kill and restart the server a few times
+Reload and re-evaluate udev rules 
+`sudo udevadm control --reload-rules`
+followed by 
+`sudo udevadm trigger`
 
+Kill any running adb servers
 `sudo adb kill-server`
 
 Then
 
-`sudo adb start-server`
+`adb start-server`
 Respectively 
 
 And finally type in
 
-`sudo adb devices`
+`adb devices`
 
-You may have to run `sudo adb devices` to restart the device connection on reboot but it should work. If not you can see our discord for possible direct help.
+You may have to run `adb devices` to restart the device connection on reboot but it should work. If not you can see our discord for possible direct help.
+
+(Previous versions of this guide included running adb under sudio, but this should not be needed)
